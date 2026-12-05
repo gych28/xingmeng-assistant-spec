@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星座分析 · 星梦智能助手</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@400;500&display=swap" />
+<link rel="stylesheet" href="css/constellation.css" />
+</head>
+<body class="is-checking">
+
+<!-- ===== 背景 ===== -->
+<div class="bg" aria-hidden="true">
+  <div class="nebula"></div>
+  <div class="grid-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="vignette"></div>
+</div>
+
+<main id="app">
+
+  <section class="view is-active" id="v-constellation">
+
+    <header class="topbar">
+      <a class="back" href="home.html"><span>←</span> 返回</a>
+      <div class="top-actions">
+        <a class="ghost" href="history.html">历史记录</a>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="ghost" type="button" id="logoutBtn">退出登录</button>
+      </div>
+    </header>
+
+    <div class="work-head">
+      <p class="eyebrow">CONSTELLATION ANALYSIS</p>
+      <div class="work-title-row">
+        <h1>星座分析</h1>
+        <p>根据出生日期推算太阳星座，AI 生成个性化解读报告</p>
+      </div>
+    </div>
+
+    <div class="work-body">
+
+      <!-- ---------- 左：表单 ---------- -->
+      <form class="panel" id="conForm" novalidate>
+        <div class="panel-head">
+          <span>填写信息</span>
+        </div>
+
+        <div class="form-body">
+
+          <div class="group">
+            <div class="group-title">基础信息</div>
+
+            <!-- 出生日期 -->
+            <div class="field" data-field="birthDate">
+              <label class="label">出生日期 <i>*</i></label>
+              <div class="row">
+                <select class="select" id="birthYear" aria-label="出生年份"></select>
+                <select class="select" id="birthMonth" aria-label="出生月份"></select>
+                <select class="select" id="birthDay" aria-label="出生日"></select>
+              </div>
+              <p class="err" data-err="birthDate" aria-live="polite"></p>
+            </div>
+
+            <!-- 出生时间 -->
+            <div class="field" data-field="birthTime">
+              <label class="label">出生时间 <i>*</i></label>
+              <div class="row" style="align-items:center">
+                <select class="select" id="birthHour" aria-label="出生小时"></select>
+                <select class="select" id="birthMinute" aria-label="出生分钟"></select>
+                <label class="switch">
+                  <input type="checkbox" id="birthTimeUnknown" />
+                  <span class="track"><span class="knob"></span></span>
+                  <span class="switch-text">不确定</span>
+                </label>
+              </div>
+              <p class="err" data-err="birthTime" aria-live="polite"></p>
+            </div>
+
+            <!-- 出生地点 -->
+            <div class="field" data-field="birthPlace">
+              <label class="label">出生地点 <i>*</i></label>
+              <input class="input" id="birthPlace" maxlength="20" placeholder="如：武汉（1–20 个字符）" autocomplete="off" />
+              <p class="err" data-err="birthPlace" aria-live="polite"></p>
+            </div>
+
+            <div class="field-row">
+              <!-- 性别 -->
+              <div class="field" data-field="gender">
+                <label class="label" for="gender">性别 <i>*</i></label>
+                <select class="select" id="gender">
+                  <option value="">请选择</option>
+                  <option value="female">女</option>
+                  <option value="male">男</option>
+                </select>
+                <p class="err" data-err="gender" aria-live="polite"></p>
+              </div>
+
+              <!-- 情感状态 -->
+              <div class="field" data-field="relationship">
+                <label class="label" for="relationship">情感状态 <i>*</i></label>
+                <select class="select" id="relationship">
+                  <option value="">请选择</option>
+                  <option value="single">单身</option>
+                  <option value="in_relationship">恋爱</option>
+                  <option value="married">已婚</option>
+                </select>
+                <p class="err" data-err="relationship" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- 职业身份 -->
+            <div class="field" data-field="occupation">
+              <label class="label">职业身份 <i>*</i></label>
+              <input class="input" id="occupation" maxlength="20" placeholder="如：产品设计师（1–20 个字符）" autocomplete="off" />
+              <p class="err" data-err="occupation" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">测算关注点</div>
+            <div class="field" data-field="focus">
+              <div class="chips" data-chips="focus" data-max="3" data-max-msg="最多选择 3 个关注点">
+                <button type="button" class="chip" data-value="personality">性格</button>
+                <button type="button" class="chip" data-value="career">事业</button>
+                <button type="button" class="chip" data-value="emotion">情感</button>
+                <button type="button" class="chip" data-value="wealth">财运</button>
+                <button type="button" class="chip" data-value="health">健康</button>
+                <button type="button" class="chip" data-other>其他</button>
+                <input class="chip-input" id="focusOther" maxlength="20" placeholder="补充关注点" aria-label="其他关注点" hidden />
+              </div>
+              <p class="err" data-err="focus" aria-live="polite"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="panel-foot-bar">
+          <span class="foot-hint">报告约 20–30 秒生成，完成后自动保存至历史记录</span>
+          <button class="primary" type="submit" id="conSubmit" style="min-width:170px">开始分析</button>
+        </div>
+      </form>
+
+      <!-- ---------- 右：结果 ---------- -->
+      <div class="panel">
+        <div class="panel-head result-head">
+          <span>解读结果</span>
+          <span class="status" id="conStatus" data-state="待生成"><i></i>待生成</span>
+        </div>
+        <div class="result-body" id="conResult"></div>
+        <div class="result-foot">本内容由 AI 生成，仅供娱乐参考</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/report.js"></script>
+<script src="js/constellation.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星梦智能助手</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@400;500&display=swap" />
+<link rel="stylesheet" href="css/home.css" />
+</head>
+<body class="is-checking">
+
+<!-- ===== 背景 ===== -->
+<div class="bg" aria-hidden="true">
+  <div class="nebula"></div>
+  <div class="grid"></div>
+  <div class="stars" id="stars"></div>
+  <div class="vignette"></div>
+</div>
+
+<main id="app">
+
+  <!-- ==================== 主页面 ==================== -->
+  <section class="view is-active" id="v-home">
+
+    <header class="topbar">
+      <div class="logo-row">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <path d="M20 5 L23.6 16.4 L35 20 L23.6 23.6 L20 35 L16.4 23.6 L5 20 L16.4 16.4 Z" fill="currentColor"/>
+        </svg>
+        <div class="logo-text">
+          <span>星梦智能助手</span>
+          <span class="logo-sub">XINGMENG AI</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="ghost" href="history.html">历史记录</a>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="ghost" type="button" id="logoutBtn">退出登录</button>
+      </div>
+    </header>
+
+    <div class="home-stage">
+      <div class="wheel home-wheel" id="homeWheel"></div>
+
+      <div class="home-copy">
+        <h1>星梦智能助手</h1>
+
+        <div class="entries">
+          <a class="entry" href="constellation.html">
+            <span class="entry-idx">01</span>
+            <div class="entry-text">
+              <h3>星座分析</h3>
+              <p>填写出生信息，获得基于太阳星座的个性化解读</p>
+            </div>
+            <span class="entry-en">CONSTELLATION</span>
+            <span class="entry-go" aria-hidden="true">→</span>
+          </a>
+
+          <a class="entry" href="dream.html">
+            <span class="entry-idx">02</span>
+            <div class="entry-text">
+              <h3>周公解梦</h3>
+              <p>描述你记得的梦，从情绪与现实处境重新理解它</p>
+            </div>
+            <span class="entry-en">DREAM READING</span>
+            <span class="entry-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/home.js"></script>
+</body>
+</html>

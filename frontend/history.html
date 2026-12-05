@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>历史记录 · 星梦智能助手</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@400;500&display=swap" />
+<link rel="stylesheet" href="css/history.css" />
+</head>
+<body class="is-checking">
+
+<!-- ===== 背景 ===== -->
+<div class="bg" aria-hidden="true">
+  <div class="nebula"></div>
+  <div class="grid"></div>
+  <div class="stars" id="stars"></div>
+  <div class="vignette"></div>
+</div>
+
+<main id="app">
+
+  <section class="view is-active" id="v-history">
+
+    <header class="topbar">
+      <a class="back" href="home.html"><span>←</span> 返回</a>
+      <div class="top-actions">
+        <a class="ghost" href="constellation.html">星座分析</a>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="ghost" href="dream.html">周公解梦</a>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="ghost" type="button" id="logoutBtn">退出登录</button>
+      </div>
+    </header>
+
+    <div class="history-head">
+      <p class="eyebrow">HISTORY</p>
+      <h1>历史记录</h1>
+    </div>
+
+    <div class="history-body">
+
+      <!-- Tab 筛选 + 清空 -->
+      <div class="list-top">
+        <div class="tabs" id="historyTabs" role="tablist" aria-label="记录类型">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-type="all">全部</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-type="constellation">星座分析</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-type="dream">周公解梦</button>
+        </div>
+        <button class="clear-btn" type="button" id="clearHistory" hidden>清空全部</button>
+      </div>
+
+      <div class="list-wrap" id="historyScroll">
+        <ul class="record-list" id="historyList"></ul>
+        <div class="list-state" id="historyState" hidden></div>
+      </div>
+
+      <nav class="pager" id="historyPager" aria-label="分页" hidden>
+        <button class="pager__btn" type="button" id="prevPage">上一页</button>
+        <span class="pager__info" id="pageInfo">第 1 / 1 页</span>
+        <button class="pager__btn" type="button" id="nextPage">下一页</button>
+      </nav>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/history.js"></script>
+</body>
+</html>

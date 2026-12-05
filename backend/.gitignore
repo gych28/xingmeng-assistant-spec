@@ -1,0 +1,9 @@
+# 本地配置（含数据库密码等敏感信息）
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

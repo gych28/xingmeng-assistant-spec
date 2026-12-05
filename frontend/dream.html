@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>周公解梦 · 星梦智能助手</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@400;500&display=swap" />
+<!-- 共用工作页样式（面板、表单、标签、结果区） -->
+<link rel="stylesheet" href="css/constellation.css" />
+<!-- 解梦页专属样式（多行文本框、字数计数、年龄确认） -->
+<link rel="stylesheet" href="css/dream.css" />
+</head>
+<body class="is-checking">
+
+<!-- ===== 背景 ===== -->
+<div class="bg" aria-hidden="true">
+  <div class="nebula"></div>
+  <div class="grid-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="vignette"></div>
+</div>
+
+<main id="app">
+
+  <section class="view is-active" id="v-dream">
+
+    <header class="topbar">
+      <a class="back" href="home.html"><span>←</span> 返回</a>
+      <div class="top-actions">
+        <a class="ghost" href="history.html">历史记录</a>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="ghost" type="button" id="logoutBtn">退出登录</button>
+      </div>
+    </header>
+
+    <div class="work-head">
+      <p class="eyebrow">DREAM READING</p>
+      <div class="work-title-row">
+        <h1>周公解梦</h1>
+        <p>把零散的梦境，转译成一段被理解的解读与可执行的现实建议</p>
+      </div>
+    </div>
+
+    <div class="work-body">
+
+      <!-- ---------- 左：表单 ---------- -->
+      <form class="panel" id="dreamForm" novalidate>
+        <div class="panel-head">
+          <span>填写信息</span>
+        </div>
+
+        <div class="form-body">
+
+          <!-- 梦境内容 -->
+          <div class="field" data-field="dream">
+            <label class="label">梦境内容 <i>*</i></label>
+            <div class="textarea-wrap">
+              <textarea class="textarea" id="dream" maxlength="500"
+                        placeholder="描述你记得的梦境：场景、人物、情绪，以及醒来时的感受……（10–500 个字符）"></textarea>
+              <span class="counter" id="dreamCounter">0 / 500</span>
+            </div>
+            <p class="err" data-err="dream" aria-live="polite"></p>
+          </div>
+
+          <!-- 做梦时间 -->
+          <div class="field-row">
+            <div class="field" data-field="dreamTime">
+              <label class="label" for="dreamTime">做梦时间 <i>*</i></label>
+              <select class="select" id="dreamTime">
+                <option value="">请选择</option>
+                <option value="last_night">昨晚</option>
+                <option value="days_2_3">2-3 天前</option>
+                <option value="within_week">一周内</option>
+                <option value="long_ago">更久以前</option>
+                <option value="other">其他</option>
+              </select>
+              <p class="err" data-err="dreamTime" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="dreamTimeOther" hidden>
+              <label class="label" for="dreamTimeOther">具体时间</label>
+              <input class="input" id="dreamTimeOther" maxlength="10" placeholder="如：前天午睡" disabled autocomplete="off" />
+              <p class="err" data-err="dreamTimeOther" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- 性别 / 年龄段 -->
+          <div class="field-row">
+            <div class="field" data-field="gender">
+              <label class="label" for="dreamGender">性别 <i>*</i></label>
+              <select class="select" id="dreamGender">
+                <option value="">请选择</option>
+                <option value="female">女</option>
+                <option value="male">男</option>
+              </select>
+              <p class="err" data-err="gender" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="ageRange">
+              <label class="label" for="dreamAge">年龄段 <i>*</i></label>
+              <select class="select" id="dreamAge">
+                <option value="">请选择年龄段</option>
+                <option value="18-25">18-25</option>
+                <option value="26-35">26-35</option>
+                <option value="36-45">36-45</option>
+                <option value="46-55">46-55</option>
+                <option value="56+">56 及以上</option>
+              </select>
+              <p class="err" data-err="ageRange" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- 职业 -->
+          <div class="field" data-field="occupation">
+            <label class="label">职业 <i>*</i></label>
+            <input class="input" id="occupation" maxlength="20" placeholder="如：运营专员（1–20 个字符）" autocomplete="off" />
+            <p class="err" data-err="occupation" aria-live="polite"></p>
+          </div>
+
+          <!-- 近期状态 -->
+          <div class="field" data-field="recentState">
+            <label class="label">近期状态 <i>*</i><span class="label-hint">最多 2 个</span></label>
+            <div class="chips" data-chips="recentState" data-max="2" data-max-msg="近期状态最多选择 2 个">
+              <button type="button" class="chip" data-value="stressed">压力大</button>
+              <button type="button" class="chip" data-value="happy">开心</button>
+              <button type="button" class="chip" data-value="anxious">焦虑</button>
+              <button type="button" class="chip" data-value="tired">疲惫</button>
+              <button type="button" class="chip" data-value="calm">平静</button>
+              <button type="button" class="chip" data-other>其他</button>
+              <input class="chip-input" id="recentStateOther" maxlength="20" placeholder="补充状态" aria-label="其他近期状态" hidden />
+            </div>
+            <p class="err" data-err="recentState" aria-live="polite"></p>
+          </div>
+
+          <!-- 解梦关注点 -->
+          <div class="field" data-field="focus">
+            <label class="label">解梦关注点 <i>*</i><span class="label-hint">最多 2 个</span></label>
+            <div class="chips" data-chips="focus" data-max="2" data-max-msg="关注点最多选择 2 个">
+              <button type="button" class="chip" data-value="career">事业</button>
+              <button type="button" class="chip" data-value="emotion">感情</button>
+              <button type="button" class="chip" data-value="health">健康</button>
+              <button type="button" class="chip" data-other>其他</button>
+              <input class="chip-input" id="focusOther" maxlength="20" placeholder="补充关注点" aria-label="其他关注点" hidden />
+            </div>
+            <p class="err" data-err="focus" aria-live="polite"></p>
+          </div>
+
+          <!-- 年龄确认 -->
+          <div class="field field--check" data-field="adultConfirmed">
+            <label class="check">
+              <input type="checkbox" id="adultConfirmed" />
+              <span>本人已满 18 周岁</span>
+            </label>
+            <p class="err" data-err="adultConfirmed" aria-live="polite"></p>
+          </div>
+
+        </div>
+
+        <div class="panel-foot-bar">
+          <span class="foot-hint">报告约 20–30 秒生成，内容仅你可见</span>
+          <button class="primary" type="submit" id="dreamSubmit" style="min-width:170px">开始解梦</button>
+        </div>
+      </form>
+
+      <!-- ---------- 右：结果 ---------- -->
+      <div class="panel">
+        <div class="panel-head result-head">
+          <span>解梦结果</span>
+          <span class="status" id="dreamStatus" data-state="待生成"><i></i>待生成</span>
+        </div>
+        <div class="result-body" id="dreamResult"></div>
+        <div class="result-foot">本内容由 AI 生成，仅供娱乐参考；如涉及身心健康问题，请咨询专业人士</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/report.js"></script>
+<script src="js/dream.js"></script>
+</body>
+</html>
