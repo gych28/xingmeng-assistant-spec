@@ -1,0 +1,1 @@
+# xingmeng-assistant-spec
