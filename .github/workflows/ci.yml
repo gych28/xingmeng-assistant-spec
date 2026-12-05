@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  secret-scan:
+    name: Secret Leak Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 扫描硬编码密钥
+        run: |
+          set -e
+          echo "扫描 DeepSeek key / 私钥 / 明文密码模式..."
+          if git grep -n -I -E 'sk-[A-Za-z0-9]{20,}' -- ':!*.lock'; then
+            echo "::error::发现疑似 DeepSeek API Key，请移除后重试"
+            exit 1
+          fi
+          if git grep -n -I 'BEGIN [A-Z ]*PRIVATE KEY'; then
+            echo "::error::发现私钥文件内容"
+            exit 1
+          fi
+          echo "未发现硬编码密钥 ✅"
+
+  backend:
+    name: Backend (ruff + pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: star_dream
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      APP_ENV: test
+      DATABASE_URL: mysql+aiomysql://root:root@127.0.0.1:3306/star_dream?charset=utf8mb4
+      DEEPSEEK_API_KEY: ""
+      CORS_ORIGINS: http://127.0.0.1:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - name: 安装依赖
+        run: uv sync --all-groups
+      - name: 初始化数据库表结构
+        run: mysql -h 127.0.0.1 -uroot -proot < migrations/init.sql
+      - name: Ruff 静态检查
+        run: uv run ruff check .
+      - name: Pytest
+        run: uv run pytest -q
